@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Kind of Shia Are You? — Sociological Identity Quiz</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0A2E2A',
+            emeraldMid: '#11423B',
+            antiqueGold: '#C89D3C',
+            goldLight: '#E5C77B',
+            ivory: '#FBF9F5',
+            parchment: '#F3EFE6',
+            charcoal: '#1A2421',
+            mutedInk: '#4A5954'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --emerald-deep: #0A2E2A;
+      --emerald-mid: #11423B;
+      --gold: #C89D3C;
+      --ivory: #FBF9F5;
+      --charcoal: #1A2421;
+    }
+
+    body {
+      background-color: var(--emerald-deep);
+      color: var(--charcoal);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Islamic 8-point star geometric background watermark */
+    .islamic-bg {
+      background-color: #0A2E2A;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(200, 157, 60, 0.14) 0%, rgba(10, 46, 42, 0) 60%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C89D3C' stroke-opacity='0.075' stroke-width='0.9'%3E%3Cpath d='M40 0L48 16L64 8L56 24L72 32L56 40L64 56L48 48L40 64L32 48L16 56L24 40L8 32L24 24L16 8L32 16Z' transform='translate(0,8)'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Smooth screen transitions */
+    .fade-slide-enter {
+      animation: fadeSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Option card tactile states */
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      border: 1.5px solid #E5DFD3;
+      background-color: #FFFFFF;
+    }
+
+    .option-card:hover {
+      border-color: #C89D3C;
+      background-color: #FDFBF6;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(10, 46, 42, 0.06);
+    }
+
+    .option-card.selected {
+      border-color: #0A2E2A;
+      background-color: #F4F7F5;
+      box-shadow: 0 0 0 1px #0A2E2A, 0 8px 20px rgba(10, 46, 42, 0.08);
+    }
+
+    .option-card.selected .option-radio {
+      border-color: #0A2E2A;
+      background-color: #0A2E2A;
+    }
+
+    .option-card.selected .option-radio::after {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #C89D3C;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A2E2A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C89D3C;
+      border-radius: 9999px;
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="islamic-bg flex flex-col items-center justify-between px-4 py-6 sm:py-10">
+
+  <!-- Top Brand Header -->
+  <header class="w-full max-w-[680px] flex items-center justify-between mb-5 px-1">
+    <div class="flex items-center gap-2.5">
+      <svg class="w-7 h-7 text-antiqueGold" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M20 2L24.5 11.5L34 7L29.5 16.5L39 21L29.5 25.5L34 35L24.5 30.5L20 40L15.5 30.5L6 35L10.5 25.5L1 21L10.5 16.5L6 7L15.5 11.5L20 2Z" stroke="currentColor" stroke-width="1.5" fill="rgba(200,157,60,0.12)" />
+        <circle cx="20" cy="21" r="4.5" stroke="currentColor" stroke-width="1.4" />
+      </svg>
+      <span class="font-serif text-lg sm:text-xl tracking-wide text-ivory font-semibold">Shia Identity Mirror</span>
+    </div>
+    <span id="headerStepBadge" class="text-xs font-medium tracking-widest uppercase text-goldLight/90 hidden"></span>
+  </header>
+
+  <!-- Main Centered Card Container -->
+  <main class="w-full max-w-[680px] bg-ivory rounded-2xl shadow-2xl border border-antiqueGold/25 overflow-hidden relative">
+    <!-- Top Gold Accent Hairline / Progress Bar -->
+    <div class="w-full h-1.5 bg-parchment">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-antiqueGold to-goldLight transition-all duration-500 ease-out" style="width: 0%;"></div>
+    </div>
+
+    <!-- Dynamic View Container -->
+    <div id="appContent" class="p-6 sm:p-10">
+      <!-- Content injected dynamically by JS -->
+    </div>
+  </main>
+
+  <!-- Discreet Footer with Local CSV Export -->
+  <footer class="w-full max-w-[680px] mt-6 px-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ivory/60">
+    <p>100% Anonymous &bull; Sociological Reflection Tool</p>
+    <div class="flex items-center gap-4">
+      <button id="exportCsvBtn" type="button" class="underline decoration-antiqueGold/50 hover:text-goldLight transition-colors cursor-pointer">
+        Export Local Data CSV (<span id="localCount">0</span>)
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (No alert() used anywhere) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-emeraldMid text-ivory border border-antiqueGold/40 px-5 py-3 rounded-xl shadow-xl text-sm font-medium opacity-0 pointer-events-none translate-y-2 z-50">
+    Notification
+  </div>
+
+  <!-- Hidden Canvas for High-Res Shareable PNG Card -->
+  <canvas id="shareCanvas" width="1080" height="1350" class="hidden"></canvas>
+
+  <script>
+    /**
+     * =========================================================================
+     * BACKEND DATA COLLECTION CONFIGURATION
+     * =========================================================================
+     * Paste your Google Apps Script Web App URL, Formspree, or custom webhook
+     * endpoint below to automatically collect anonymous quiz responses.
+     * Leave as "" to run purely client-side with localStorage CSV export.
+     */
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyiwoy9eeMdky77r_Cowb4MPmyhxodo5t6_m7x_YqBMLUDMLbZLECBIudA1GyzRKZcuug/exec";
+
+    const STORAGE_KEY = "shia_identity_quiz_records_v1";
+
+    /**
+     * =========================================================================
+     * 5 SOCIOLOGICAL DIMENSIONS
+     * =========================================================================
+     */
+    const DIMENSIONS = [
+      { key: "orthopraxy", label: "Orthopraxy & Wajibat", short: "Orthopraxy" },
+      { key: "devotion",   label: "Ahlul Bayt & Azadari", short: "Devotion" },
+      { key: "fiqh",       label: "Fiqh & Marja",         short: "Fiqh" },
+      { key: "akhlaq",     label: "Akhlaq & Interiority", short: "Akhlaq" },
+      { key: "community",  label: "Community & Heritage", short: "Community" }
+    ];
+
+    /**
+     * =========================================================================
+     * 12 SOCIOLOGICAL QUESTIONS & WEIGHTED SCORING
+     * =========================================================================
+     */
+    const QUESTIONS = [
+      {
+        id: "Q1",
+        text: "When you hear \"love of Ahlul Bayt,\" what hits closest to home for you?",
+        options: [
+          { text: "Emotional grief and crying for Imam Hussain (a.s.)", weights: { devotion: 3, community: 1 } },
+          { text: "Living by their akhlaq: justice, mercy, and humility", weights: { akhlaq: 3, devotion: 1 } },
+          { text: "Following their teachings and hadith with precision", weights: { fiqh: 3, orthopraxy: 1 } },
+          { text: "Carrying their legacy through family and community traditions", weights: { community: 3, devotion: 1 } }
+        ]
+      },
+      {
+        id: "Q2",
+        text: "How do you relate to daily rituals (5 prayers, fasting, halal)?",
+        options: [
+          { text: "Non-negotiable backbone of my day, prayed on time", weights: { orthopraxy: 3, fiqh: 2 } },
+          { text: "I observe the core pillars consistently, though I'm always improving", weights: { orthopraxy: 2, akhlaq: 2 } },
+          { text: "I keep the main lifestyle lines (halal, fasting), but struggle with consistency in prayer", weights: { akhlaq: 1, community: 1, orthopraxy: 1 } },
+          { text: "My connection to God is more internal than strict ritual checklists", weights: { akhlaq: 3 } }
+        ]
+      },
+      {
+        id: "Q3",
+        text: "When Muharram arrives, what does it mean to you?",
+        options: [
+          { text: "The emotional center of my year—majalis, matam, and Ashura define me", weights: { devotion: 3, community: 2 } },
+          { text: "A time for deep personal reflection, lectures, and renewing my ethics", weights: { akhlaq: 2, devotion: 2 } },
+          { text: "A sacred month to gather with family and stay connected to my roots", weights: { community: 3, devotion: 1 } },
+          { text: "I respect the month quietly in my own way without necessarily attending centers", weights: { akhlaq: 2, orthopraxy: 1 } }
+        ]
+      },
+      {
+        id: "Q4",
+        text: "When a gray-area religious question comes up in daily life, what do you do first?",
+        options: [
+          { text: "Check my marja's risalah or ask a trusted scholar", weights: { fiqh: 3, orthopraxy: 2 } },
+          { text: "Research Quran, hadith, and historical context myself", weights: { fiqh: 2, akhlaq: 2 } },
+          { text: "Reflect on the core ethical principle and intention behind it", weights: { akhlaq: 3 } },
+          { text: "Ask family or follow what feels balanced and practical in my environment", weights: { community: 2, akhlaq: 1 } }
+        ]
+      },
+      {
+        id: "Q5",
+        text: "What is your biggest frustration with how religion is sometimes practiced in the community?",
+        options: [
+          { text: "Performative rituals without kindness, empathy, or good akhlaq", weights: { akhlaq: 3 } },
+          { text: "People treating Islam like a buffet and dropping basic wajibat", weights: { orthopraxy: 3, fiqh: 2 } },
+          { text: "Cultural gatekeeping, gossip, or rigid lineage/ethnic barriers", weights: { akhlaq: 2, fiqh: 1 } },
+          { text: "Losing our connection to the imambargah, majalis, and younger generations", weights: { community: 3, devotion: 2 } }
+        ]
+      },
+      {
+        id: "Q6",
+        text: "How do you view modest dress and lifestyle boundaries (no alcohol, vaping, etc.)?",
+        options: [
+          { text: "Essential boundaries I uphold strictly", weights: { orthopraxy: 3, fiqh: 2 } },
+          { text: "I keep the major prohibitions (no alcohol/drugs) and practice modesty in a balanced way", weights: { orthopraxy: 2, community: 1 } },
+          { text: "Modesty of character and speech matters far more to me than outward appearance", weights: { akhlaq: 3 } },
+          { text: "It's a deeply personal journey between each individual and Allah", weights: { akhlaq: 2, community: 1 } }
+        ]
+      },
+      {
+        id: "Q7",
+        text: "What role does ziyarat (Karbala, Najaf, Mashhad, Arbaeen) play in your imagination?",
+        options: [
+          { text: "A lifelong spiritual longing—it's where my heart feels most alive", weights: { devotion: 3, community: 1 } },
+          { text: "A meaningful pilgrimage I'd love to experience with loved ones", weights: { devotion: 2, community: 2 } },
+          { text: "Inspiring historically, though I feel just as close to Allah anywhere", weights: { akhlaq: 3 } },
+          { text: "Something I appreciate mostly as a shared cultural/family milestone", weights: { community: 3 } }
+        ]
+      },
+      {
+        id: "Q8",
+        text: "Which spiritual habit recharges you the most?",
+        options: [
+          { text: "Listening to nohas, latmiyas, or a moving majlis", weights: { devotion: 3 } },
+          { text: "Quiet dua (like Dua Kumayl or Ziyarat Ashura) and reading Quran alone", weights: { akhlaq: 3, orthopraxy: 1 } },
+          { text: "Praying on time and fulfilling my obligations with discipline", weights: { orthopraxy: 3, fiqh: 1 } },
+          { text: "Attending Ramadan nights, iftars, or volunteering at the local center", weights: { community: 3, devotion: 1 } }
+        ]
+      },
+      {
+        id: "Q9",
+        text: "If you had to pick one phrase to describe your religious self today:",
+        options: [
+          { text: "Strictly practicing & grounded in fiqh", weights: { fiqh: 3, orthopraxy: 3 } },
+          { text: "Devoted lover of Ahlul Bayt", weights: { devotion: 3, community: 1 } },
+          { text: "Practicing, balanced & growth-oriented", weights: { orthopraxy: 2, akhlaq: 2 } },
+          { text: "Cultural, reflective, or still finding my rhythm", weights: { community: 2, akhlaq: 2 } }
+        ]
+      },
+      {
+        id: "Q10",
+        text: "How important is the local Shia center / masjid / community in your life?",
+        options: [
+          { text: "Vital—it's my anchor, social circle, and place of service", weights: { community: 3, devotion: 1 } },
+          { text: "Important during Muharram and Ramadan, less so the rest of the year", weights: { community: 2, devotion: 2 } },
+          { text: "I value it, but my faith doesn't depend on institutional spaces", weights: { akhlaq: 2, orthopraxy: 1 } },
+          { text: "I prefer practicing privately or with close friends and family", weights: { akhlaq: 2, community: 1 } }
+        ]
+      },
+      {
+        id: "Q11",
+        text: "What do you admire most about Imam Ali (a.s.) and Lady Fatima (s.a.)?",
+        options: [
+          { text: "Their unwavering courage, sacrifice, and devotion to truth", weights: { devotion: 3, fiqh: 1 } },
+          { text: "Their compassion, humility, and advocacy for the marginalized", weights: { akhlaq: 3 } },
+          { text: "Their strict adherence to divine law and justice without compromise", weights: { fiqh: 3, orthopraxy: 2 } },
+          { text: "Their warmth, simplicity, and model of family harmony", weights: { community: 3, akhlaq: 1 } }
+        ]
+      },
+      {
+        id: "Q12",
+        text: "How do you think about your spiritual path over the next 5 years?",
+        options: [
+          { text: "Deepening my discipline in salah, khums, and scholarly knowledge", weights: { orthopraxy: 3, fiqh: 3 } },
+          { text: "Becoming a calmer, kinder, more God-conscious human being", weights: { akhlaq: 3, orthopraxy: 1 } },
+          { text: "Staying deeply rooted in azadari, ziyarat, and passing it to the next generation", weights: { devotion: 3, community: 2 } },
+          { text: "Finding an honest, sustainable balance between faith and modern life", weights: { akhlaq: 2, community: 2 } }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 6 SOCIOLOGICAL ARCHETYPES
+     * =========================================================================
+     */
+    const ARCHETYPES = {
+      azadar: {
+        id: "azadar",
+        title: "The Azadar",
+        subtitle: "Qalb al-Mahabbah — The Devotional Heart",
+        p1: "Your Shia identity beats through emotional loyalty and living memory. For you, faith is never a dry checklist—it is felt in the ache of Muharram, the poetry of nohas and latmiyas, and the magnetic pull of Karbala and Najaf. The Ahlul Bayt are not distant historical figures in your life; they are the spiritual companions who give meaning to both grief and hope.",
+        p2: "Your greatest strength is the warmth and sincerity you bring to communal devotion, keeping the living spirit of Karbala alive across generations. As you grow, your reflection invitation is to let that same tenderness of heart flow into quiet daily discipline and everyday patience with those who express their love differently.",
+        emblem: `<svg viewBox="0 0 64 64" fill="none" class="w-14 h-14 text-antiqueGold"><path d="M32 6C32 6 48 22 48 36C48 44.8366 40.8366 52 32 52C23.1634 52 16 44.8366 16 36C16 22 32 6 32 6Z" stroke="currentColor" stroke-width="2" fill="rgba(200,157,60,0.12)"/><path d="M32 18L36 28L46 32L36 36L32 46L28 36L18 32L28 28L32 18Z" stroke="currentColor" stroke-width="1.5"/></svg>`
+      },
+      practitioner: {
+        id: "practitioner",
+        title: "The Structured Practitioner",
+        subtitle: "Ahl al-Wajibat — Grounded in Discipline & Fiqh",
+        p1: "You anchor your faith in clarity, consistency, and accountability before Allah. Whether it is guarding your daily salah, upholding clear lifestyle boundaries, or consulting your marja's risalah when gray areas arise, you believe love for the Ahlul Bayt is proven through obedience and steadfastness—especially when modern life makes shortcuts tempting.",
+        p2: "Your reliability and doctrinal clarity make you a pillar of stability in any family or community. Your gentle reflection prompt is to keep your discipline paired with gentleness—remembering that the Imams paired unshakeable law with deep mercy for people who are still finding their footing.",
+        emblem: `<svg viewBox="0 0 64 64" fill="none" class="w-14 h-14 text-antiqueGold"><rect x="14" y="14" width="36" height="36" stroke="currentColor" stroke-width="2" fill="rgba(200,157,60,0.1)"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="1.8"/></svg>`
+      },
+      akhlaq: {
+        id: "akhlaq",
+        title: "The Akhlaq-First Seeker",
+        subtitle: "Ruh al-Ihsan — Interiority, Ethics & Character",
+        p1: "At the core of your Shia identity is the conviction that religion must make a person kinder, more just, and more honest. You are deeply moved by the humility of Imam Ali (a.s.) and Lady Fatima (s.a.), and you are quick to notice when outward religiosity lacks empathy. Quiet dua, self-reflection, and ethical integrity recharge you far more than social performance.",
+        p2: "You bring emotional safety, nuance, and moral courage to the spaces you inhabit. Your reflection invitation is to see how structured rituals and communal spaces—even imperfect ones—can serve as vessels that protect and nourish the inner peace you value so deeply.",
+        emblem: `<svg viewBox="0 0 64 64" fill="none" class="w-14 h-14 text-antiqueGold"><circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="1.8" fill="rgba(200,157,60,0.08)"/><path d="M32 10V54M10 32H54" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="32" cy="32" r="9" stroke="currentColor" stroke-width="2"/></svg>`
+      },
+      community: {
+        id: "community",
+        title: "The Community Anchor",
+        subtitle: "Sadaqah & Jama'ah — Belonging, Heritage & Service",
+        p1: "For you, being Shia is a shared tapestry woven through family, imambargahs, Ramadan iftars, and generational memory. You feel most connected to your faith when it is lived together—volunteering at local centers, gathering during Muharram, and making sure the next generation feels a warm sense of home inside the community.",
+        p2: "Communities survive because of people like you who show up, organize, and hold space for others. Your reflection invitation is to carve out quiet, unhurried moments of solitary worship too—so your personal bond with Allah stays just as nourished as the community you serve.",
+        emblem: `<svg viewBox="0 0 64 64" fill="none" class="w-14 h-14 text-antiqueGold"><circle cx="32" cy="20" r="8" stroke="currentColor" stroke-width="1.8" fill="rgba(200,157,60,0.1)"/><circle cx="19" cy="42" r="8" stroke="currentColor" stroke-width="1.8" fill="rgba(200,157,60,0.1)"/><circle cx="45" cy="42" r="8" stroke="currentColor" stroke-width="1.8" fill="rgba(200,157,60,0.1)"/><path d="M27 26L23 35M37 26L41 35M27 42H37" stroke="currentColor" stroke-width="1.6"/></svg>`
+      },
+      bridge: {
+        id: "bridge",
+        title: "The Balanced Bridge",
+        subtitle: "Wasatiyyah — Harmony of Ritual, Heart & Life",
+        p1: "Your profile shows a rare, steady equilibrium across ritual practice, ethical interiority, devotion, and community life. Rather than leaning heavily on a single extreme, you strive for a sustainable, integrated Islam—honoring your core obligations while staying thoughtful, grounded, and emotionally present in the modern world.",
+        p2: "Because you understand multiple dimensions of Shia life, you naturally act as a bridge between stricter traditionalists and more reflective seekers. Your reflection invitation is to keep nurturing whichever dimension feels quietest in a given season, knowing that balance is an active, living practice.",
+        emblem: `<svg viewBox="0 0 64 64" fill="none" class="w-14 h-14 text-antiqueGold"><polygon points="32,8 54,24 46,50 18,50 10,24" stroke="currentColor" stroke-width="2" fill="rgba(200,157,60,0.1)"/><polygon points="32,17 45,27 40,43 24,43 19,27" stroke="currentColor" stroke-width="1.4"/></svg>`
+      },
+      striver: {
+        id: "striver",
+        title: "The Quiet Striver",
+        subtitle: "Al-Mujahid al-Sakin — Honest, Reflective & In Motion",
+        p1: "Your relationship with your Shia identity is honest, unpretentious, and deeply personal. You may not fit neatly into rigid institutional molds or feel like you have every ritual perfected, yet your respect for the Ahlul Bayt, your moral compass, and your connection to your roots remain quietly meaningful anchors in your life.",
+        p2: "There is deep spiritual dignity in refusing to fake perfection and staying sincere about where you actually are. Your reflection invitation is to choose one small, manageable habit—a single daily prayer, a weekly dua, or a moment of remembrance—and let consistency grow gently from sincerity.",
+        emblem: `<svg viewBox="0 0 64 64" fill="none" class="w-14 h-14 text-antiqueGold"><path d="M40 14C28 16 20 26 22 38C24 48 34 54 44 50C35 50 29 43 29 34C29 25 34 18 40 14Z" stroke="currentColor" stroke-width="2" fill="rgba(200,157,60,0.14)"/><circle cx="44" cy="22" r="2.5" fill="currentColor"/></svg>`
+      }
+    };
+
+    /**
+     * =========================================================================
+     * APPLICATION STATE
+     * =========================================================================
+     */
+    const state = {
+      screen: "landing", // 'landing' | 'demographics' | 'quiz' | 'results'
+      currentQ: 0,
+      demographics: {
+        region: "Prefer not to say",
+        age: "Prefer not to say",
+        heritage: "Prefer not to say"
+      },
+      answers: new Array(QUESTIONS.length).fill(null),
+      lastResult: null
+    };
+
+    // Precompute max possible points per dimension across all 12 questions
+    const MAX_DIM_POINTS = (() => {
+      const maxes = { orthopraxy: 0, devotion: 0, fiqh: 0, akhlaq: 0, community: 0 };
+      QUESTIONS.forEach(q => {
+        const qMax = { orthopraxy: 0, devotion: 0, fiqh: 0, akhlaq: 0, community: 0 };
+        q.options.forEach(opt => {
+          Object.entries(opt.weights).forEach(([dim, val]) => {
+            if (val > qMax[dim]) qMax[dim] = val;
+          });
+        });
+        Object.keys(maxes).forEach(dim => { maxes[dim] += qMax[dim]; });
+      });
+      return maxes;
+    })();
+
+    /**
+     * =========================================================================
+     * DOM REFERENCES & HELPERS
+     * =========================================================================
+     */
+    const appContent = document.getElementById("appContent");
+    const progressBar = document.getElementById("progressBar");
+    const headerStepBadge = document.getElementById("headerStepBadge");
+    const toastEl = document.getElementById("toast");
+    const localCountEl = document.getElementById("localCount");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("opacity-0", "translate-y-2", "pointer-events-none");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add("opacity-0", "translate-y-2", "pointer-events-none");
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+      }, 2800);
+    }
+
+    function updateLocalCount() {
+      try {
+        const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        localCountEl.textContent = records.length;
+      } catch {
+        localCountEl.textContent = "0";
+      }
+    }
+
+    /**
+     * =========================================================================
+     * SCORING & ARCHETYPE ASSIGNMENT
+     * =========================================================================
+     */
+    function calculateResults() {
+      const raw = { orthopraxy: 0, devotion: 0, fiqh: 0, akhlaq: 0, community: 0 };
+      state.answers.forEach((optIdx, qIdx) => {
+        if (optIdx === null) return;
+        const weights = QUESTIONS[qIdx].options[optIdx].weights;
+        Object.entries(weights).forEach(([dim, val]) => {
+          raw[dim] += val;
+        });
+      });
+
+      // Normalize to 0 - 100
+      const scores = {};
+      DIMENSIONS.forEach(d => {
+        const maxVal = MAX_DIM_POINTS[d.key] || 1;
+        scores[d.key] = Math.min(100, Math.round((raw[d.key] / maxVal) * 100));
+      });
+
+      // Sort dimensions descending
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const [topDim, topVal] = sorted[0];
+      const [secondDim, secondVal] = sorted[1];
+      const lowestVal = sorted[sorted.length - 1][1];
+      const spread = topVal - lowestVal;
+
+      let archetypeKey = "bridge";
+
+      // 1. Quiet Striver: moderate-to-low orthopraxy & fiqh while akhlaq/community remain meaningful
+      if (scores.orthopraxy <= 35 && scores.fiqh <= 30 && (scores.akhlaq >= 35 || scores.community >= 35)) {
+        archetypeKey = "striver";
+      }
+      // 2. Balanced Bridge: well-balanced across dimensions (low spread & solid middle)
+      else if (spread <= 24 && topVal >= 35 && (topVal - secondVal) <= 8) {
+        archetypeKey = "bridge";
+      }
+      // 3. Primary Dimension Archetypes
+      else if (topDim === "devotion") {
+        archetypeKey = "azadar";
+      } else if (topDim === "orthopraxy" || topDim === "fiqh") {
+        archetypeKey = "practitioner";
+      } else if (topDim === "akhlaq") {
+        archetypeKey = "akhlaq";
+      } else if (topDim === "community") {
+        archetypeKey = "community";
+      }
+
+      return {
+        timestamp: new Date().toISOString(),
+        demographics: { ...state.demographics },
+        rawAnswers: state.answers.map((idx, i) => ({
+          q: QUESTIONS[i].id,
+          choiceIndex: idx,
+          choiceText: idx !== null ? QUESTIONS[i].options[idx].text : ""
+        })),
+        scores,
+        archetype: ARCHETYPES[archetypeKey]
+      };
+    }
+
+    /**
+     * =========================================================================
+     * BACKEND WEBHOOK & LOCALSTORAGE PERSISTENCE
+     * =========================================================================
+     */
+    function saveAndSendRecord(result) {
+      const payload = {
+        timestamp: result.timestamp,
+        region: result.demographics.region,
+        age: result.demographics.age,
+        heritage: result.demographics.heritage,
+        archetype: result.archetype.title,
+        orthopraxy: result.scores.orthopraxy,
+        devotion: result.scores.devotion,
+        fiqh: result.scores.fiqh,
+        akhlaq: result.scores.akhlaq,
+        community: result.scores.community,
+        answers: result.rawAnswers.map(a => `${a.q}:${a.choiceIndex}`).join("|")
+      };
+
+      // 1. Save locally to localStorage
+      try {
+        const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        existing.push(payload);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+        updateLocalCount();
+      } catch (err) {
+        console.warn("LocalStorage unavailable:", err);
+      }
+
+      // 2. Send to external webhook if configured
+      if (WEBHOOK_URL && WEBHOOK_URL.trim() !== "") {
+        fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(err => console.warn("Webhook dispatch error:", err));
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5-AXIS SVG RADAR CHART GENERATOR
+     * =========================================================================
+     */
+    function buildRadarChartSVG(scores) {
+      const size = 290;
+      const cx = size / 2;
+      const cy = size / 2 + 4;
+      const maxR = 92;
+      const levels = [0.25, 0.5, 0.75, 1];
+      const count = DIMENSIONS.length;
+
+      const angleFor = (i) => (Math.PI * 2 * i) / count - Math.PI / 2;
+      const pointAt = (i, ratio) => {
+        const a = angleFor(i);
+        return [cx + Math.cos(a) * maxR * ratio, cy + Math.sin(a) * maxR * ratio];
+      };
+
+      // Concentric web rings
+      const rings = levels.map(lvl => {
+        const pts = DIMENSIONS.map((_, i) => pointAt(i, lvl).join(",")).join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="#D8D1C2" stroke-width="1" />`;
+      }).join("");
+
+      // Axis spokes
+      const spokes = DIMENSIONS.map((_, i) => {
+        const [x, y] = pointAt(i, 1);
+        return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#D8D1C2" stroke-width="1" />`;
+      }).join("");
+
+      // Data polygon
+      const dataPoints = DIMENSIONS.map((d, i) => {
+        const ratio = Math.max(0.12, (scores[d.key] || 0) / 100);
+        return pointAt(i, ratio);
+      });
+      const polyStr = dataPoints.map(p => p.join(",")).join(" ");
+
+      const dots = dataPoints.map(([x, y]) =>
+        `<circle cx="${x}" cy="${y}" r="4" fill="#0A2E2A" stroke="#C89D3C" stroke-width="2" />`
+      ).join("");
+
+      // Labels
+      const labels = DIMENSIONS.map((d, i) => {
+        const [x, y] = pointAt(i, 1.24);
+        let anchor = "middle";
+        if (x < cx - 15) anchor = "end";
+        else if (x > cx + 15) anchor = "start";
+        const dy = y < cy - 50 ? -2 : (y > cy + 50 ? 10 : 4);
+        return `<text x="${x}" y="${y + dy}" text-anchor="${anchor}" fill="#1A2421" font-size="11.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">${d.short}</text>`;
+      }).join("");
+
+      return `
+        <svg viewBox="0 0 ${size} ${size}" class="w-full max-w-[300px] mx-auto overflow-visible" role="img" aria-label="5-axis Shia identity radar chart">
+          ${rings}
+          ${spokes}
+          <polygon points="${polyStr}" fill="rgba(200, 157, 60, 0.24)" stroke="#0A2E2A" stroke-width="2.2" stroke-linejoin="round" />
+          ${dots}
+          ${labels}
+        </svg>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * RENDERERS FOR EACH SCREEN
+     * =========================================================================
+     */
+    function render() {
+      if (state.screen === "landing") renderLanding();
+      else if (state.screen === "demographics") renderDemographics();
+      else if (state.screen === "quiz") renderQuestion();
+      else if (state.screen === "results") renderResults();
+    }
+
+    function renderLanding() {
+      progressBar.style.width = "0%";
+      headerStepBadge.classList.add("hidden");
+
+      appContent.innerHTML = `
+        <div class="fade-slide-enter text-center py-4 sm:py-6">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emeraldDeep/5 border border-antiqueGold/40 mb-6">
+            <svg class="w-9 h-9 text-antiqueGold" viewBox="0 0 40 40" fill="none">
+              <path d="M20 2L24.5 11.5L34 7L29.5 16.5L39 21L29.5 25.5L34 35L24.5 30.5L20 40L15.5 30.5L6 35L10.5 25.5L1 21L10.5 16.5L6 7L15.5 11.5L20 2Z" stroke="currentColor" stroke-width="1.5" fill="rgba(200,157,60,0.14)"/>
+              <circle cx="20" cy="21" r="4.5" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+          </div>
+
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-antiqueGold mb-3">Sociological Identity Reflection</p>
+          <h1 class="font-serif text-4xl sm:text-5xl font-bold text-emeraldDeep leading-tight mb-4">
+            What Kind of Shia Are You?
+          </h1>
+          <p class="text-base sm:text-lg text-mutedInk max-w-lg mx-auto leading-relaxed mb-6">
+            A 3-minute sociological reflection on how you live, feel, and practice your Shia identity—grounded in real community patterns.
+          </p>
+
+          <div class="bg-parchment/80 border border-antiqueGold/25 rounded-xl px-5 py-4 max-w-md mx-auto mb-8 text-sm text-charcoal/85">
+            <span class="font-semibold text-emeraldDeep">100% anonymous.</span> No right or wrong answers—just a mirror of what anchors your faith across 5 dimensions.
+          </div>
+
+          <button id="startQuizBtn" type="button" class="w-full sm:w-auto px-10 py-4 bg-emeraldDeep hover:bg-emeraldMid text-ivory font-semibold rounded-xl shadow-lg shadow-emeraldDeep/20 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer text-base tracking-wide">
+            Start the Quiz &rarr;
+          </button>
+        </div>
+      `;
+
+      document.getElementById("startQuizBtn").addEventListener("click", () => {
+        state.screen = "demographics";
+        render();
+      });
+    }
+
+    function renderDemographics() {
+      progressBar.style.width = "6%";
+      headerStepBadge.textContent = "Optional Context";
+      headerStepBadge.classList.remove("hidden");
+
+      const regions = ["Prefer not to say", "US / Canada", "UK / Ireland", "Europe", "Pakistan / India", "Middle East / Gulf", "Australia / NZ", "Other"];
+      const ages = ["Prefer not to say", "18–21", "22–25", "26–29", "30–34", "35+"];
+      const heritages = ["Prefer not to say", "Pakistani / Indian", "Lebanese / Iraqi", "Iranian / Persian", "Gulf / Other Arab", "Afghan / Hazara", "East African / Khoja", "Revert / Western", "Other"];
+
+      const buildOptions = (list, current) => list.map(item =>
+        `<option value="${item}" ${item === current ? "selected" : ""}>${item}</option>`
+      ).join("");
+
+      appContent.innerHTML = `
+        <div class="fade-slide-enter">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-antiqueGold mb-2">Step 0 &bull; Optional</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep mb-2">A Little Context</h2>
+          <p class="text-sm text-mutedInk mb-6">
+            Completely optional and anonymous—helps us see how Shia identity varies across regions and generations.
+          </p>
+
+          <div class="space-y-4 mb-8">
+            <div>
+              <label for="demoRegion" class="block text-xs font-semibold uppercase tracking-wider text-emeraldDeep/80 mb-1.5">Region</label>
+              <select id="demoRegion" class="w-full rounded-xl border border-[#DDD6C7] bg-white px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-antiqueGold">
+                ${buildOptions(regions, state.demographics.region)}
+              </select>
+            </div>
+
+            <div>
+              <label for="demoAge" class="block text-xs font-semibold uppercase tracking-wider text-emeraldDeep/80 mb-1.5">Age Group</label>
+              <select id="demoAge" class="w-full rounded-xl border border-[#DDD6C7] bg-white px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-antiqueGold">
+                ${buildOptions(ages, state.demographics.age)}
+              </select>
+            </div>
+
+            <div>
+              <label for="demoHeritage" class="block text-xs font-semibold uppercase tracking-wider text-emeraldDeep/80 mb-1.5">Heritage</label>
+              <select id="demoHeritage" class="w-full rounded-xl border border-[#DDD6C7] bg-white px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-antiqueGold">
+                ${buildOptions(heritages, state.demographics.heritage)}
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+            <button id="skipDemoBtn" type="button" class="w-full sm:w-auto px-5 py-3 text-sm font-medium text-mutedInk hover:text-emeraldDeep transition-colors cursor-pointer">
+              Skip &amp; Go to Questions
+            </button>
+            <button id="continueDemoBtn" type="button" class="w-full sm:w-auto px-8 py-3.5 bg-emeraldDeep hover:bg-emeraldMid text-ivory font-semibold rounded-xl shadow-md transition-all cursor-pointer text-sm">
+              Continue &rarr;
+            </button>
+          </div>
+        </div>
+      `;
+
+      const saveDemoAndProceed = () => {
+        state.demographics.region = document.getElementById("demoRegion").value;
+        state.demographics.age = document.getElementById("demoAge").value;
+        state.demographics.heritage = document.getElementById("demoHeritage").value;
+        state.screen = "quiz";
+        state.currentQ = 0;
+        render();
+      };
+
+      document.getElementById("continueDemoBtn").addEventListener("click", saveDemoAndProceed);
+      document.getElementById("skipDemoBtn").addEventListener("click", () => {
+        state.screen = "quiz";
+        state.currentQ = 0;
+        render();
+      });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentQ];
+      const total = QUESTIONS.length;
+      const pct = Math.round(((state.currentQ + 1) / total) * 100);
+      progressBar.style.width = `${pct}%`;
+      headerStepBadge.textContent = `Question ${state.currentQ + 1} of ${total}`;
+      headerStepBadge.classList.remove("hidden");
+
+      const selectedIdx = state.answers[state.currentQ];
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        const isSelected = selectedIdx === idx;
+        return `
+          <button type="button" data-idx="${idx}" class="option-card ${isSelected ? "selected" : ""} w-full text-left rounded-xl p-4 sm:p-4.5 flex items-start gap-3.5 cursor-pointer">
+            <span class="option-radio mt-0.5 flex-shrink-0 w-5 h-5 rounded-full border-2 border-[#C8C0B0] flex items-center justify-center transition-colors"></span>
+            <span class="text-sm sm:text-[15px] leading-snug text-charcoal font-medium">${opt.text}</span>
+          </button>
+        `;
+      }).join("");
+
+      appContent.innerHTML = `
+        <div class="fade-slide-enter">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-antiqueGold">Question ${state.currentQ + 1} / ${total}</span>
+            <span class="text-xs text-mutedInk">${pct}% complete</span>
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep leading-snug mb-6">
+            ${q.text}
+          </h2>
+
+          <div class="space-y-3 mb-8" id="optionsContainer">
+            ${optionsHtml}
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-parchment">
+            <button id="prevBtn" type="button" class="px-4 py-2.5 text-sm font-medium text-mutedInk hover:text-emeraldDeep transition-colors cursor-pointer">
+              &larr; Back
+            </button>
+            <button id="nextBtn" type="button" ${selectedIdx === null ? "disabled" : ""} class="px-7 py-3 rounded-xl text-sm font-semibold transition-all ${selectedIdx === null ? "bg-parchment text-mutedInk/60 cursor-not-allowed" : "bg-emeraldDeep hover:bg-emeraldMid text-ivory shadow-md cursor-pointer"}">
+              ${state.currentQ === total - 1 ? "See My Result &rarr;" : "Next &rarr;"}
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Bind option clicks
+      document.querySelectorAll("#optionsContainer .option-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-idx"), 10);
+          state.answers[state.currentQ] = idx;
+
+          // Highlight immediately and auto-advance smoothly after a brief beat
+          document.querySelectorAll("#optionsContainer .option-card").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+
+          const nextBtn = document.getElementById("nextBtn");
+          nextBtn.disabled = false;
+          nextBtn.className = "px-7 py-3 rounded-xl text-sm font-semibold transition-all bg-emeraldDeep hover:bg-emeraldMid text-ivory shadow-md cursor-pointer";
+
+          setTimeout(() => {
+            if (state.screen === "quiz" && state.answers[state.currentQ] === idx) {
+              goNext();
+            }
+          }, 260);
+        });
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (state.currentQ > 0) {
+          state.currentQ--;
+          render();
+        } else {
+          state.screen = "demographics";
+          render();
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", goNext);
+    }
+
+    function goNext() {
+      if (state.answers[state.currentQ] === null) return;
+      if (state.currentQ < QUESTIONS.length - 1) {
+        state.currentQ++;
+        render();
+      } else {
+        state.lastResult = calculateResults();
+        saveAndSendRecord(state.lastResult);
+        state.screen = "results";
+        render();
+      }
+    }
+
+    function renderResults() {
+      progressBar.style.width = "100%";
+      headerStepBadge.textContent = "Your Reflection";
+      headerStepBadge.classList.remove("hidden");
+
+      const res = state.lastResult;
+      const arch = res.archetype;
+
+      const barsHtml = DIMENSIONS.map(d => {
+        const val = res.scores[d.key];
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs sm:text-sm mb-1">
+              <span class="font-semibold text-emeraldDeep">${d.label}</span>
+              <span class="font-bold text-antiqueGold">${val}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-parchment rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emeraldDeep to-antiqueGold rounded-full transition-all duration-700" style="width: ${val}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      appContent.innerHTML = `
+        <div class="fade-slide-enter">
+          <!-- Archetype Header -->
+          <div class="text-center pb-6 border-b border-parchment mb-6">
+            <div class="inline-flex items-center justify-center mb-3">
+              ${arch.emblem}
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-antiqueGold mb-1.5">Your Shia Identity Archetype</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-bold text-emeraldDeep leading-tight mb-1.5">
+              ${arch.title}
+            </h2>
+            <p class="font-serif italic text-lg text-mutedInk">${arch.subtitle}</p>
+          </div>
+
+          <!-- Portrait Paragraphs -->
+          <div class="space-y-4 text-sm sm:text-[15px] leading-relaxed text-charcoal/90 mb-8">
+            <p>${arch.p1}</p>
+            <p class="bg-parchment/70 border-l-4 border-antiqueGold px-4 py-3.5 rounded-r-xl text-charcoal">${arch.p2}</p>
+          </div>
+
+          <!-- 5-Axis Radar Chart + Horizontal Bars -->
+          <div class="bg-white border border-[#E5DFD3] rounded-2xl p-5 sm:p-6 mb-8">
+            <h3 class="font-serif text-2xl font-bold text-emeraldDeep text-center mb-4">Your 5-Dimension Profile</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div class="flex justify-center">
+                ${buildRadarChartSVG(res.scores)}
+              </div>
+              <div class="space-y-3.5">
+                ${barsHtml}
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <button id="copyResultBtn" type="button" class="w-full py-3.5 px-5 bg-emeraldDeep hover:bg-emeraldMid text-ivory font-semibold rounded-xl shadow-md transition-all cursor-pointer text-sm flex items-center justify-center gap-2">
+              <span>Copy Shareable Result</span>
+            </button>
+            <button id="downloadPngBtn" type="button" class="w-full py-3.5 px-5 bg-antiqueGold hover:bg-[#b58c30] text-emeraldDeep font-bold rounded-xl shadow-md transition-all cursor-pointer text-sm flex items-center justify-center gap-2">
+              <span>Download Result Card (PNG)</span>
+            </button>
+          </div>
+
+          <div class="text-center pt-2">
+            <button id="retakeBtn" type="button" class="text-sm font-medium text-mutedInk hover:text-emeraldDeep underline decoration-antiqueGold/60 cursor-pointer">
+              Retake Quiz
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("copyResultBtn").addEventListener("click", copyShareableText);
+      document.getElementById("downloadPngBtn").addEventListener("click", downloadResultPNG);
+      document.getElementById("retakeBtn").addEventListener("click", () => {
+        state.answers = new Array(QUESTIONS.length).fill(null);
+        state.currentQ = 0;
+        state.screen = "landing";
+        render();
+      });
+    }
+
+    /**
+     * =========================================================================
+     * COPY SHAREABLE TEXT (Using document.execCommand('copy') for iFrame safety)
+     * =========================================================================
+     */
+    function copyShareableText() {
+      const res = state.lastResult;
+      if (!res) return;
+      const s = res.scores;
+      const text = [
+        `🌙 My Shia Identity Archetype: ${res.archetype.title}`,
+        `(${res.archetype.subtitle})`,
+        ``,
+        `• Orthopraxy & Wajibat: ${s.orthopraxy}%`,
+        `• Ahlul Bayt & Azadari: ${s.devotion}%`,
+        `• Fiqh & Marja: ${s.fiqh}%`,
+        `• Akhlaq & Interiority: ${s.akhlaq}%`,
+        `• Community & Heritage: ${s.community}%`,
+        ``,
+        `Take the 3-minute anonymous quiz: "What Kind of Shia Are You?"`
+      ].join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Shareable result copied to clipboard!");
+      } catch (err) {
+        showToast("Could not copy automatically.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * =========================================================================
+     * DOWNLOAD HIGH-RES RESULT CARD (PNG)
+     * =========================================================================
+     */
+    function downloadResultPNG() {
+      const res = state.lastResult;
+      if (!res) return;
+
+      const canvas = document.getElementById("shareCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // Background: Deep Emerald
+      ctx.fillStyle = "#0A2E2A";
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle gold outer border
+      ctx.strokeStyle = "#C89D3C";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+
+      // Inner Ivory Card
+      ctx.fillStyle = "#FBF9F5";
+      ctx.beginPath();
+      ctx.roundRect(72, 90, W - 144, H - 180, 28);
+      ctx.fill();
+
+      // Header Label
+      ctx.fillStyle = "#C89D3C";
+      ctx.font = "600 24px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("WHAT KIND OF SHIA ARE YOU?", W / 2, 168);
+
+      // Archetype Title
+      ctx.fillStyle = "#0A2E2A";
+      ctx.font = "bold 66px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText(res.archetype.title, W / 2, 250);
+
+      // Subtitle
+      ctx.fillStyle = "#4A5954";
+      ctx.font = "italic 30px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText(res.archetype.subtitle, W / 2, 300);
+
+      // Divider line
+      ctx.strokeStyle = "#E5DFD3";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(180, 340);
+      ctx.lineTo(W - 180, 340);
+      ctx.stroke();
+
+      // Draw Radar Chart on Canvas
+      const cx = W / 2;
+      const cy = 580;
+      const maxR = 175;
+      const count = DIMENSIONS.length;
+      const angleFor = (i) => (Math.PI * 2 * i) / count - Math.PI / 2;
+
+      // Web rings
+      [0.25, 0.5, 0.75, 1].forEach(lvl => {
+        ctx.beginPath();
+        for (let i = 0; i < count; i++) {
+          const a = angleFor(i);
+          const x = cx + Math.cos(a) * maxR * lvl;
+          const y = cy + Math.sin(a) * maxR * lvl;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = "#D8D1C2";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // Data polygon
+      ctx.beginPath();
+      DIMENSIONS.forEach((d, i) => {
+        const a = angleFor(i);
+        const r = Math.max(0.12, res.scores[d.key] / 100) * maxR;
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "rgba(200, 157, 60, 0.28)";
+      ctx.fill();
+      ctx.strokeStyle = "#0A2E2A";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Radar Labels
+      ctx.fillStyle = "#1A2421";
+      ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
+      DIMENSIONS.forEach((d, i) => {
+        const a = angleFor(i);
+        const x = cx + Math.cos(a) * (maxR + 42);
+        const y = cy + Math.sin(a) * (maxR + 36) + 6;
+        ctx.textAlign = "center";
+        ctx.fillText(d.short, x, y);
+      });
+
+      // Horizontal Bars
+      let barY = 850;
+      const barX = 140;
+      const barW = W - 280;
+      DIMENSIONS.forEach(d => {
+        const val = res.scores[d.key];
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#0A2E2A";
+        ctx.font = "600 24px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(d.label, barX, barY);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#C89D3C";
+        ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(`${val}%`, barX + barW, barY);
+
+        // Track
+        ctx.fillStyle = "#EFEAE0";
+        ctx.beginPath();
+        ctx.roundRect(barX, barY + 12, barW, 18, 9);
+        ctx.fill();
+
+        // Fill
+        ctx.fillStyle = "#0A2E2A";
+        ctx.beginPath();
+        ctx.roundRect(barX, barY + 12, Math.max(18, (barW * val) / 100), 18, 9);
+        ctx.fill();
+
+        barY += 66;
+      });
+
+      // Footer tagline
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#4A5954";
+      ctx.font = "500 20px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("Shia Identity Mirror • Anonymous Sociological Reflection", W / 2, H - 125);
+
+      // Trigger download
+      const link = document.createElement("a");
+      link.download = `shia-identity-${res.archetype.id}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Result Card PNG downloaded!");
+    }
+
+    /**
+     * =========================================================================
+     * EXPORT LOCAL DATA CSV
+     * =========================================================================
+     */
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      try {
+        const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (!records.length) {
+          showToast("No completed quiz records saved locally yet.");
+          return;
+        }
+        const headers = ["timestamp", "region", "age", "heritage", "archetype", "orthopraxy", "devotion", "fiqh", "akhlaq", "community", "answers"];
+        const escapeCsv = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+        const rows = [
+          headers.join(","),
+          ...records.map(r => headers.map(h => escapeCsv(r[h])).join(","))
+        ];
+        const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `shia_identity_quiz_data_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${records.length} record(s) to CSV.`);
+      } catch (err) {
+        showToast("Unable to export local CSV.");
+      }
+    });
+
+    // Initialize App
+    window.onload = () => {
+      updateLocalCount();
+      render();
+    };
+  </script>
+</body>
+</html>
